@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "483267713911",
+    "project_id": "device-streaming-ac42e5ee",
+    "storage_bucket": "device-streaming-ac42e5ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:483267713911:android:7a90ad6cc001d7fb54df72",
+        "android_client_info": {
+          "package_name": "com.example.gramseva_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "483267713911-i6bsjkqvjeqph2iqgn1g6upr01597ohb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.gramseva_app",
+            "certificate_hash": "1c394de49fa3be37782d89c57902d4a433d86f0f"
+          }
+        },
+        {
+          "client_id": "483267713911-2hmn2s5aj1nhg58vln9npmvjpqhn2ujm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADLtMpews9c1YqsQ6QOjQ6lbyQDGXxVgk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "483267713911-2hmn2s5aj1nhg58vln9npmvjpqhn2ujm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "483267713911-pria9ii08rnlvabuq61l8bhk64ps1reg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.gramsevaApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
