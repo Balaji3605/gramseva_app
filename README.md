@@ -217,7 +217,7 @@ Gramseva+ has the potential to:
 
 ## 👩‍💻 Developed By
 
-**Sharvani Neelam, Rachana Gandla, Saithanushka Nallaparedyy**
+**Sharvani Neelam, Rachana Gandla, Saithanushka Nallaparedyy and Balaji Reddy Methuku**
 
 ---
 
