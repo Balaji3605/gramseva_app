@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'login_screen.dart';
 
@@ -19,6 +20,12 @@ class DoctorDashboardScreen extends StatelessWidget {
       MaterialPageRoute(builder: (_) => LoginScreen()),
       (route) => false,
     );
+  }
+
+  // 🎥 VIDEO CALL FUNCTION
+  Future<void> joinCall(String url) async {
+    final Uri uri = Uri.parse(url);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   @override
@@ -76,10 +83,12 @@ class DoctorDashboardScreen extends StatelessWidget {
                   itemCount: docs.length,
                   itemBuilder: (context, index) {
                     var doc = docs[index];
+                    var data = doc.data() as Map<String, dynamic>;
 
-                    String name = doc['user_name'] ?? "Unknown";
-                    String time = doc['time_slot'] ?? "";
-                    String status = doc['status'] ?? "Pending";
+                    String name = data['user_name'] ?? "Unknown";
+                    String time = data['time_slot'] ?? "";
+                    String status = data['status'] ?? "Pending";
+                    String meetingLink = data['meeting_link'] ?? "";
 
                     Color color = status == "Approved"
                         ? Colors.green
@@ -126,6 +135,8 @@ class DoctorDashboardScreen extends StatelessWidget {
 
                           Row(
                             children: [
+
+                              // ✅ APPROVE
                               ElevatedButton(
                                 onPressed: () {
                                   FirebaseFirestore.instance
@@ -138,7 +149,10 @@ class DoctorDashboardScreen extends StatelessWidget {
                                 ),
                                 child: const Text("Approve"),
                               ),
+
                               const SizedBox(width: 10),
+
+                              // ❌ REJECT
                               ElevatedButton(
                                 onPressed: () {
                                   FirebaseFirestore.instance
@@ -151,6 +165,21 @@ class DoctorDashboardScreen extends StatelessWidget {
                                 ),
                                 child: const Text("Reject"),
                               ),
+
+                              const Spacer(),
+
+                              // 🎥 START CALL (🔥 NEW)
+                              if (status == "Approved" &&
+                                  meetingLink.isNotEmpty)
+                                ElevatedButton.icon(
+                                  onPressed: () =>
+                                      joinCall(meetingLink),
+                                  icon: const Icon(Icons.video_call),
+                                  label: const Text("Call"),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.blue,
+                                  ),
+                                ),
                             ],
                           ),
                         ],
